@@ -214,6 +214,7 @@
   }
   .section-head .eyebrow { color: var(--teal-800); }
   .section-cream .eyebrow { color: var(--teal-900); }
+  .section:not(.section-cream) .section-head .eyebrow { color: var(--orange-400); }
   .section-cream .eyebrow::before { background: var(--teal-900); }
 
   .section h2 {
@@ -475,7 +476,7 @@
       <div class="feature">
         <div class="fnum">03</div>
         <h3>Sicher verabreden</h3>
-        <p>In-App-Chat, verifizierte Profile mit Kennzeichen, gegenseitige Bewertungen.</p>
+        <p>In-App-Chat, verifizierte Profile mit Kennzeichen, Bewertungen für Fahrer.</p>
       </div>
     </div>
   </div>
@@ -494,7 +495,7 @@
       <div class="feature"><div class="fnum" style="font-size:22px">🔄</div><h3>Staffelfahrten</h3><p>Kein direkter Fahrer? FahrMit findet Verbindungen mit Umstieg – zwei Fahrer, eine Strecke.</p></div>
       <div class="feature"><div class="fnum" style="font-size:22px">📬</div><h3>Meine Anfragen</h3><p>Du siehst sofort, ob dein Fahrer zugesagt hat – und bekommst eine Push-Benachrichtigung.</p></div>
       <div class="feature"><div class="fnum" style="font-size:22px">💬</div><h3>Chat</h3><p>Direkt mit Fahrer oder Mitfahrer abstimmen – Treffpunkt, Uhrzeit, alles in der App.</p></div>
-      <div class="feature"><div class="fnum" style="font-size:22px">⭐</div><h3>Bewertungen</h3><p>Gegenseitige Bewertungen schaffen Vertrauen in der Community.</p></div>
+      <div class="feature"><div class="fnum" style="font-size:22px">⭐</div><h3>Bewertungen</h3><p>Mitfahrer bewerten ihre Fahrer – das schafft Vertrauen in der Community.</p></div>
       <div class="feature"><div class="fnum" style="font-size:22px">🛡️</div><h3>Melden &amp; Blockieren</h3><p>Für eine sichere Community – Meldungen werden innerhalb von 24 Stunden geprüft.</p></div>
       <div class="feature"><div class="fnum" style="font-size:22px">🌐</div><h3>6 Sprachen</h3><p>FahrMit spricht deine Sprache – und ist für Fahrer und Mitfahrer komplett kostenlos.</p></div>
     </div>
@@ -514,6 +515,28 @@
       <span class="region-chip">Steiermark</span>
       <span class="region-chip">Oberösterreich</span>
       <span class="region-chip">Ganz Österreich</span>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="eyebrow">Beliebte Strecken</div>
+      <h2>Mitfahren im Mostviertel.</h2>
+    </div>
+    <div class="region-list">
+      <a class="region-chip" style="background:transparent;color:var(--cream);border-color:var(--line);text-decoration:none" href="https://johannesfuchssteiner-ctrl.github.io/fahrmit-landing/strecken/purgstall-scheibbs/">Purgstall – Scheibbs</a>
+      <a class="region-chip" style="background:transparent;color:var(--cream);border-color:var(--line);text-decoration:none" href="https://johannesfuchssteiner-ctrl.github.io/fahrmit-landing/strecken/purgstall-wieselburg/">Purgstall – Wieselburg</a>
+      <a class="region-chip" style="background:transparent;color:var(--cream);border-color:var(--line);text-decoration:none" href="https://johannesfuchssteiner-ctrl.github.io/fahrmit-landing/strecken/purgstall-amstetten/">Purgstall – Amstetten</a>
+      <a class="region-chip" style="background:transparent;color:var(--cream);border-color:var(--line);text-decoration:none" href="https://johannesfuchssteiner-ctrl.github.io/fahrmit-landing/strecken/scheibbs-st-poelten/">Scheibbs – St. Pölten</a>
+      <a class="region-chip" style="background:transparent;color:var(--cream);border-color:var(--line);text-decoration:none" href="https://johannesfuchssteiner-ctrl.github.io/fahrmit-landing/strecken/scheibbs-wien/">Scheibbs – Wien</a>
+      <a class="region-chip" style="background:transparent;color:var(--cream);border-color:var(--line);text-decoration:none" href="https://johannesfuchssteiner-ctrl.github.io/fahrmit-landing/strecken/wieselburg-melk/">Wieselburg – Melk</a>
+      <a class="region-chip" style="background:transparent;color:var(--cream);border-color:var(--line);text-decoration:none" href="https://johannesfuchssteiner-ctrl.github.io/fahrmit-landing/strecken/melk-st-poelten/">Melk – St. Pölten</a>
+      <a class="region-chip" style="background:transparent;color:var(--cream);border-color:var(--line);text-decoration:none" href="https://johannesfuchssteiner-ctrl.github.io/fahrmit-landing/strecken/amstetten-st-poelten/">Amstetten – St. Pölten</a>
+      <a class="region-chip" style="background:transparent;color:var(--cream);border-color:var(--line);text-decoration:none" href="https://johannesfuchssteiner-ctrl.github.io/fahrmit-landing/strecken/amstetten-linz/">Amstetten – Linz</a>
+      <a class="region-chip" style="background:transparent;color:var(--cream);border-color:var(--line);text-decoration:none" href="https://johannesfuchssteiner-ctrl.github.io/fahrmit-landing/strecken/waidhofen-ybbs-amstetten/">Waidhofen an der Ybbs – Amstetten</a>
+      <a class="region-chip" style="background:transparent;color:var(--cream);border-color:var(--line);text-decoration:none" href="https://johannesfuchssteiner-ctrl.github.io/fahrmit-landing/strecken/ybbs-amstetten/">Ybbs an der Donau – Amstetten</a>
     </div>
   </div>
 </section>
@@ -540,6 +563,7 @@
         <a href="https://www.instagram.com/fahrmit.austria/" target="_blank" rel="noopener">Instagram</a>
         <a href="https://play.google.com/store/apps/details?id=com.johannesfuchssteiner.fahrmit" target="_blank" rel="noopener">Play Store</a>
         <a href="https://apps.apple.com/at/app/id6832010509" target="_blank" rel="noopener">App Store</a>
+        <a href="strecken/">Strecken</a>
         <a href="mailto:fahrmit.app.austria@gmail.com">Kontakt</a>
       </div>
     </footer>

@@ -1,0 +1,490 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mitfahrgelegenheit Scheibbs – Wien | Fahrgemeinschaft mit FahrMit</title>
+<meta name="description" content="Mitfahren von Scheibbs nach Wien und zurück: Fahrgemeinschaft finden, Kosten teilen, CO₂ sparen. Kostenlos mit der FahrMit-App für iPhone und Android.">
+<link rel="canonical" href="https://johannesfuchssteiner-ctrl.github.io/fahrmit-landing/strecken/scheibbs-wien/">
+<meta property="og:title" content="Mitfahrgelegenheit Scheibbs – Wien | Fahrgemeinschaft mit FahrMit">
+<meta property="og:description" content="Mitfahren von Scheibbs nach Wien und zurück: Fahrgemeinschaft finden, Kosten teilen, CO₂ sparen. Kostenlos mit der FahrMit-App für iPhone und Android.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://johannesfuchssteiner-ctrl.github.io/fahrmit-landing/strecken/scheibbs-wien/">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Karla:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --teal-950: #0a3d30;
+    --teal-900: #0F6E56;
+    --teal-800: #12805f;
+    --orange-500: #F7904D;
+    --orange-400: #FAA96B;
+    --cream: #F5F0E6;
+    --ink: #0a1f18;
+    --line: rgba(245, 240, 230, 0.14);
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--teal-900);
+    color: var(--cream);
+    font-family: 'Karla', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    line-height: 1.5;
+    overflow-x: hidden;
+  }
+
+  h1, h2, h3, .display {
+    font-family: 'Fraunces', Georgia, 'Times New Roman', serif;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+  }
+
+  a { color: inherit; }
+
+  .wrap {
+    max-width: 1080px;
+    margin: 0 auto;
+    padding: 0 28px;
+  }
+
+  /* ===== NAV ===== */
+  nav {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    background: rgba(15, 110, 86, 0.88);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--line);
+  }
+  nav .wrap {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 64px;
+  }
+  .logo {
+    font-family: 'Fraunces', serif;
+    font-weight: 700;
+    font-size: 20px;
+    color: var(--orange-500);
+    text-decoration: none;
+  }
+  .nav-cta {
+    background: var(--orange-500);
+    color: var(--teal-950);
+    font-weight: 700;
+    font-size: 14px;
+    padding: 9px 20px;
+    border-radius: 100px;
+    text-decoration: none;
+    transition: transform 0.15s ease, background 0.15s ease;
+  }
+  .nav-cta:hover { background: var(--orange-400); transform: translateY(-1px); }
+
+  /* ===== HERO ===== */
+  .hero {
+    position: relative;
+    padding: 88px 0 64px;
+    overflow: hidden;
+  }
+  .hero .wrap { position: relative; z-index: 2; }
+
+  .route-line {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    opacity: 0.5;
+    pointer-events: none;
+  }
+
+  .eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 13px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--orange-400);
+    font-weight: 700;
+    margin-bottom: 22px;
+  }
+  .eyebrow::before {
+    content: '';
+    width: 22px;
+    height: 1px;
+    background: var(--orange-400);
+  }
+
+  .hero h1 {
+    font-size: clamp(40px, 7vw, 76px);
+    line-height: 0.98;
+    max-width: 780px;
+  }
+  .hero h1 em {
+    font-style: italic;
+    color: var(--orange-500);
+  }
+
+  .hero-sub {
+    max-width: 480px;
+    margin-top: 26px;
+    font-size: 18px;
+    color: rgba(245, 240, 230, 0.82);
+  }
+
+  .hero-actions {
+    margin-top: 38px;
+    display: flex;
+    gap: 14px;
+    align-items: center;
+    flex-wrap: wrap;
+  }
+
+  .btn-primary {
+    background: var(--orange-500);
+    color: var(--teal-950);
+    font-weight: 700;
+    font-size: 16px;
+    padding: 16px 30px;
+    border-radius: 100px;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    transition: transform 0.18s ease, box-shadow 0.18s ease;
+    box-shadow: 0 8px 24px -8px rgba(247, 144, 77, 0.5);
+  }
+  .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 12px 28px -8px rgba(247, 144, 77, 0.65); }
+  .btn-primary svg { width: 18px; height: 18px; }
+
+  .btn-secondary {
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--cream);
+    text-decoration: none;
+    border-bottom: 1px solid rgba(245, 240, 230, 0.35);
+    padding-bottom: 2px;
+  }
+
+  /* ===== ODOMETER STAT STRIP (signature element) ===== */
+  .stat-strip {
+    margin-top: 68px;
+    border-top: 1px solid var(--line);
+    border-bottom: 1px solid var(--line);
+    padding: 28px 0;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+  }
+  .stat {
+    text-align: left;
+    border-left: 2px solid var(--orange-500);
+    padding-left: 16px;
+  }
+  .stat .num {
+    font-family: 'Fraunces', serif;
+    font-size: clamp(28px, 4vw, 40px);
+    font-weight: 600;
+    color: var(--orange-500);
+    line-height: 1;
+  }
+  .stat .label {
+    font-size: 13px;
+    color: rgba(245, 240, 230, 0.65);
+    margin-top: 6px;
+  }
+
+  /* ===== SECTION: STRECKE / CALCULATION ===== */
+  .section {
+    padding: 88px 0;
+  }
+  .section-cream {
+    background: var(--cream);
+    color: var(--ink);
+  }
+  .section-cream .stat .label { color: rgba(10,31,24,0.6); }
+
+  .section-head {
+    max-width: 560px;
+    margin-bottom: 52px;
+  }
+  .section-head .eyebrow { color: var(--teal-800); }
+  .section-cream .eyebrow { color: var(--teal-900); }
+  .section-cream .eyebrow::before { background: var(--teal-900); }
+
+  .section h2 {
+    font-size: clamp(30px, 4.5vw, 46px);
+    line-height: 1.05;
+  }
+
+  /* route calculator visual */
+  .route-card {
+    background: rgba(245, 240, 230, 0.06);
+    border: 1px solid var(--line);
+    border-radius: 20px;
+    padding: 40px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 40px;
+    align-items: center;
+  }
+  .section-cream .route-card {
+    background: white;
+    border-color: rgba(10,31,24,0.08);
+    box-shadow: 0 20px 50px -20px rgba(10,31,24,0.18);
+  }
+
+  .route-visual {
+    position: relative;
+    height: 120px;
+  }
+  .route-track {
+    position: absolute;
+    top: 50%;
+    left: 0;
+    right: 0;
+    height: 2px;
+    background: repeating-linear-gradient(90deg, currentColor 0, currentColor 8px, transparent 8px, transparent 16px);
+    color: rgba(10,31,24,0.25);
+  }
+  .route-dot {
+    position: absolute;
+    top: 50%;
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    background: var(--orange-500);
+    transform: translate(-50%, -50%);
+    box-shadow: 0 0 0 6px rgba(247,144,77,0.15);
+  }
+  .route-dot.start { left: 6%; background: var(--teal-900); box-shadow: 0 0 0 6px rgba(15,110,86,0.15); }
+  .route-dot.end { left: 94%; }
+  .route-label {
+    position: absolute;
+    top: calc(50% + 18px);
+    font-size: 12px;
+    font-weight: 700;
+    color: rgba(10,31,24,0.55);
+  }
+  .route-label.start { left: 6%; transform: translateX(-50%); }
+  .route-label.end { left: 94%; transform: translateX(-50%); }
+
+  .calc-figures dt {
+    font-size: 13px;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: rgba(10,31,24,0.5);
+    margin-top: 18px;
+  }
+  .calc-figures dt:first-child { margin-top: 0; }
+  .calc-figures dd {
+    font-family: 'Fraunces', serif;
+    font-size: 28px;
+    font-weight: 600;
+    color: var(--teal-900);
+  }
+  .calc-figures dd.result { color: var(--orange-500); font-size: 36px; }
+
+  /* ===== FEATURES ===== */
+  .feature-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2px;
+    background: var(--line);
+    border: 1px solid var(--line);
+    border-radius: 20px;
+    overflow: hidden;
+  }
+  .feature {
+    background: var(--teal-900);
+    padding: 34px 28px;
+  }
+  .feature .fnum {
+    font-family: 'Fraunces', serif;
+    font-size: 13px;
+    color: var(--orange-400);
+    font-weight: 700;
+    margin-bottom: 14px;
+  }
+  .feature h3 {
+    font-size: 19px;
+    margin-bottom: 8px;
+  }
+  .feature p {
+    font-size: 14.5px;
+    color: rgba(245,240,230,0.72);
+  }
+
+  /* ===== REGIONS ===== */
+  .region-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 8px;
+  }
+  .region-chip {
+    border: 1px solid rgba(10,31,24,0.15);
+    padding: 10px 18px;
+    border-radius: 100px;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--teal-900);
+    background: white;
+  }
+
+  /* ===== CTA FOOTER ===== */
+  .final-cta {
+    background: var(--teal-950);
+    padding: 100px 0 60px;
+    text-align: center;
+  }
+  .final-cta h2 {
+    font-size: clamp(32px, 6vw, 58px);
+    max-width: 640px;
+    margin: 0 auto;
+  }
+  .final-cta .hero-sub { margin-left: auto; margin-right: auto; text-align: center; }
+  .final-cta .hero-actions { justify-content: center; margin-bottom: 70px; }
+
+  footer {
+    border-top: 1px solid var(--line);
+    padding: 28px 0;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 13px;
+    color: rgba(245,240,230,0.5);
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+  footer a { text-decoration: none; color: rgba(245,240,230,0.7); }
+  footer a:hover { color: var(--orange-400); }
+  .footer-links { display: flex; gap: 22px; }
+
+  @media (max-width: 760px) {
+    .stat-strip { grid-template-columns: 1fr; gap: 22px; }
+    .route-card { grid-template-columns: 1fr; padding: 28px; }
+    .feature-grid { grid-template-columns: 1fr; }
+    footer { flex-direction: column; align-items: flex-start; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+  }
+
+  .crumbs { font-size: 13px; color: rgba(245,240,230,0.6); margin-bottom: 26px; }
+  .crumbs a { text-decoration: none; color: var(--orange-400); }
+  .prose { max-width: 680px; font-size: 17px; color: rgba(10,31,24,0.78); }
+  .prose p + p { margin-top: 14px; }
+  .prose h2 { color: var(--ink); margin: 34px 0 14px; font-size: clamp(24px,3.4vw,32px); }
+  .prose ul { margin: 10px 0 0 20px; }
+  .prose li { margin: 6px 0; }
+  a.region-chip { text-decoration: none; }
+  a.region-chip:hover { border-color: var(--orange-500); }
+  .section:not(.section-cream) .section-head .eyebrow { color: var(--orange-400); }
+  .note { margin-top: 26px; font-size: 14px; color: rgba(10,31,24,0.55); }
+</style>
+</head>
+<body>
+<nav>
+  <div class="wrap">
+    <a href="https://johannesfuchssteiner-ctrl.github.io/fahrmit-landing/" class="logo">FahrMit</a>
+    <a class="nav-cta" href="#laden">App laden</a>
+  </div>
+</nav>
+
+<header class="hero" id="top">
+  <div class="wrap">
+    <div class="crumbs"><a href="https://johannesfuchssteiner-ctrl.github.io/fahrmit-landing/">FahrMit</a> › <a href="https://johannesfuchssteiner-ctrl.github.io/fahrmit-landing/strecken/">Strecken</a> › Scheibbs – Wien</div>
+    <div class="eyebrow">Mitfahrgelegenheit im Mostviertel</div>
+    <h1>Scheibbs <em>–</em> Wien</h1>
+    <p class="hero-sub">Von Scheibbs nach Wien – für Wochenpendler, Studierende und Wochenendheimfahrer.</p>
+    <div class="hero-actions">
+      <a class="btn-primary" href="https://play.google.com/store/apps/details?id=com.johannesfuchssteiner.fahrmit" target="_blank" rel="noopener">Kostenlos bei Google Play <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      <a class="btn-primary" href="https://apps.apple.com/at/app/id6832010509" target="_blank" rel="noopener">Kostenlos im App Store <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+    </div>
+  </div>
+</header>
+
+<section class="section section-cream">
+  <div class="wrap">
+    <div class="prose">
+      <p>Auf langen Strecken lohnt sich das Kosten-Teilen besonders: Sprit und Vignette verteilen sich auf mehrere Personen.</p>
+      <p>Ideal für alle, die am Montag hinein- und am Freitag zurückfahren.</p>
+      <h2>Typische Fahrten</h2>
+      <ul>
+        <li>Wochenpendeln nach Wien</li>
+        <li>Studierende auf dem Heimweg</li>
+        <li>Flughafen- und Bahnhofsfahrten</li>
+      </ul>
+      <h2>In beide Richtungen</h2>
+      <p>Diese Seite gilt auch für die Rückfahrt von Wien nach Scheibbs. In der App siehst du alle Fahrten auf der Karte – auch solche, die nur ein Stück deiner Strecke abdecken. Gibt es keinen direkten Fahrer, sucht FahrMit auch Verbindungen mit Umstieg (Staffelfahrten).</p>
+      <h2>Fair: Kosten teilen statt verdienen</h2>
+      <p>Bei FahrMit teilen sich Fahrer und Mitfahrer die Kosten für Sprit und Vignette. Niemand verdient an der Fahrt – es geht ums gemeinsame Sparen und um weniger Autos auf der Straße.</p>
+      <p class="note">Wie viele Fahrten es gerade auf dieser Strecke gibt, siehst du live in der App. FahrMit wächst mit jeder Person, die mitmacht – trag deine Strecke ein, auch wenn noch niemand fährt.</p>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="eyebrow">So funktioniert's</div>
+      <h2>Drei Schritte bis zur ersten Mitfahrt.</h2>
+    </div>
+    <div class="feature-grid">
+      <div class="feature"><div class="fnum">01</div><h3>Strecke eintragen</h3><p>Scheibbs → Wien, Tag und Zeitfenster – als Fahrer oder als Mitfahrer.</p></div>
+      <div class="feature"><div class="fnum">02</div><h3>Passende Fahrt finden</h3><p>Die Karte zeigt Fahrten in deiner Nähe. Mit einem Tipp fragst du mit.</p></div>
+      <div class="feature"><div class="fnum">03</div><h3>Verabreden</h3><p>Treffpunkt und Uhrzeit im Chat abstimmen – Kosten fair teilen.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="section section-cream">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="eyebrow">Weitere Strecken</div>
+      <h2>Auch beliebt im Mostviertel.</h2>
+    </div>
+    <div class="region-list">
+      <a class="region-chip" href="https://johannesfuchssteiner-ctrl.github.io/fahrmit-landing/strecken/purgstall-scheibbs/">Purgstall – Scheibbs</a>
+      <a class="region-chip" href="https://johannesfuchssteiner-ctrl.github.io/fahrmit-landing/strecken/purgstall-wieselburg/">Purgstall – Wieselburg</a>
+      <a class="region-chip" href="https://johannesfuchssteiner-ctrl.github.io/fahrmit-landing/strecken/purgstall-amstetten/">Purgstall – Amstetten</a>
+      <a class="region-chip" href="https://johannesfuchssteiner-ctrl.github.io/fahrmit-landing/strecken/scheibbs-st-poelten/">Scheibbs – St. Pölten</a>
+      <a class="region-chip" href="https://johannesfuchssteiner-ctrl.github.io/fahrmit-landing/strecken/wieselburg-melk/">Wieselburg – Melk</a>
+      <a class="region-chip" href="https://johannesfuchssteiner-ctrl.github.io/fahrmit-landing/strecken/melk-st-poelten/">Melk – St. Pölten</a>
+      <a class="region-chip" href="https://johannesfuchssteiner-ctrl.github.io/fahrmit-landing/strecken/amstetten-st-poelten/">Amstetten – St. Pölten</a>
+      <a class="region-chip" href="https://johannesfuchssteiner-ctrl.github.io/fahrmit-landing/strecken/amstetten-linz/">Amstetten – Linz</a>
+      <a class="region-chip" href="https://johannesfuchssteiner-ctrl.github.io/fahrmit-landing/strecken/waidhofen-ybbs-amstetten/">Waidhofen an der Ybbs – Amstetten</a>
+      <a class="region-chip" href="https://johannesfuchssteiner-ctrl.github.io/fahrmit-landing/strecken/ybbs-amstetten/">Ybbs an der Donau – Amstetten</a>
+    </div>
+  </div>
+</section>
+
+<section class="final-cta" id="laden">
+  <div class="wrap">
+    <div class="eyebrow" style="justify-content:center; display:flex;">Kostenlos &amp; in Minuten startklar</div>
+    <h2>Die nächste Fahrt<br>muss nicht leer sein.</h2>
+    <p class="hero-sub">Lade FahrMit kostenlos für iPhone oder Android herunter – Fahrt anbieten oder mitfahren, Kosten fair teilen.</p>
+    <div class="hero-actions">
+      <a class="btn-primary" href="https://play.google.com/store/apps/details?id=com.johannesfuchssteiner.fahrmit" target="_blank" rel="noopener">Jetzt bei Google Play laden <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      <a class="btn-primary" href="https://apps.apple.com/at/app/id6832010509" target="_blank" rel="noopener">Jetzt im App Store laden <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+    </div>
+    <footer>
+      <span>© 2026 FahrMit — Johannes Fuchssteiner</span>
+      <div class="footer-links">
+        <a href="https://johannesfuchssteiner-ctrl.github.io/fahrmit-landing/">Startseite</a>
+        <a href="https://johannesfuchssteiner-ctrl.github.io/fahrmit-landing/strecken/">Strecken</a>
+        <a href="https://www.instagram.com/fahrmit.austria/" target="_blank" rel="noopener">Instagram</a>
+        <a href="mailto:fahrmit.app.austria@gmail.com">Kontakt</a>
+      </div>
+    </footer>
+  </div>
+</section>
+</body>
+</html>

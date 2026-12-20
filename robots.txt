@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://johannesfuchssteiner-ctrl.github.io/fahrmit-landing/sitemap.xml
