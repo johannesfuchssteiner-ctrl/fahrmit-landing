@@ -10,7 +10,7 @@
 <meta property="og:description" content="Mitfahren von Ybbs an der Donau nach Amstetten und zurück: Fahrgemeinschaft finden, Kosten teilen, CO₂ sparen. Kostenlos mit der FahrMit-App für iPhone und Android.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://johannesfuchssteiner-ctrl.github.io/fahrmit-landing/strecken/ybbs-amstetten/">
-<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><rect width=%22100%22 height=%22100%22 fill=%22%230F6E56%22/><text x=%2250%22 y=%2266%22 font-size=%2250%22 font-weight=%22bold%22 fill=%22%23F7904D%22 text-anchor=%22middle%22 font-family=%22Arial%22>FM</text></svg>">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Karla:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -34,7 +34,7 @@
     background: var(--teal-900);
     color: var(--cream);
     font-family: 'Karla', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
-    line-height: 1.5;
+    line-height: 1.55;
     overflow-x: hidden;
   }
 
@@ -57,7 +57,7 @@
     position: sticky;
     top: 0;
     z-index: 50;
-    background: rgba(15, 110, 86, 0.88);
+    background: rgba(15, 110, 86, 0.9);
     backdrop-filter: blur(10px);
     border-bottom: 1px solid var(--line);
   }
@@ -74,14 +74,22 @@
     color: var(--orange-500);
     text-decoration: none;
   }
+  .nav-links {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+  }
+  .nav-links a {
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 600;
+  }
   .nav-cta {
     background: var(--orange-500);
     color: var(--teal-950);
     font-weight: 700;
-    font-size: 14px;
     padding: 9px 20px;
     border-radius: 100px;
-    text-decoration: none;
     transition: transform 0.15s ease, background 0.15s ease;
   }
   .nav-cta:hover { background: var(--orange-400); transform: translateY(-1px); }
@@ -89,18 +97,31 @@
   /* ===== HERO ===== */
   .hero {
     position: relative;
+    min-height: 480px;
+    display: flex;
+    align-items: flex-end;
     padding: 88px 0 64px;
     overflow: hidden;
   }
-  .hero .wrap { position: relative; z-index: 2; }
-
-  .route-line {
+  .hero-bg {
     position: absolute;
     inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    filter: brightness(0.4) saturate(1.1);
     z-index: 1;
-    opacity: 0.5;
-    pointer-events: none;
   }
+  .hero-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(180deg, rgba(10,61,48,0.4) 0%, rgba(10,61,48,0.92) 100%);
+    z-index: 2;
+  }
+  .hero .wrap { position: relative; z-index: 3; width: 100%; }
+
+  .crumbs { font-size: 13px; color: rgba(245,240,230,0.7); margin-bottom: 18px; }
+  .crumbs a { text-decoration: none; color: var(--orange-400); }
 
   .eyebrow {
     display: inline-flex;
@@ -111,7 +132,7 @@
     text-transform: uppercase;
     color: var(--orange-400);
     font-weight: 700;
-    margin-bottom: 22px;
+    margin-bottom: 16px;
   }
   .eyebrow::before {
     content: '';
@@ -121,9 +142,9 @@
   }
 
   .hero h1 {
-    font-size: clamp(40px, 7vw, 76px);
-    line-height: 0.98;
-    max-width: 780px;
+    font-size: clamp(36px, 6vw, 64px);
+    line-height: 1.02;
+    max-width: 820px;
   }
   .hero h1 em {
     font-style: italic;
@@ -131,14 +152,14 @@
   }
 
   .hero-sub {
-    max-width: 480px;
-    margin-top: 26px;
+    max-width: 520px;
+    margin-top: 18px;
     font-size: 18px;
-    color: rgba(245, 240, 230, 0.82);
+    color: rgba(245, 240, 230, 0.88);
   }
 
   .hero-actions {
-    margin-top: 38px;
+    margin-top: 32px;
     display: flex;
     gap: 14px;
     align-items: center;
@@ -149,146 +170,89 @@
     background: var(--orange-500);
     color: var(--teal-950);
     font-weight: 700;
-    font-size: 16px;
-    padding: 16px 30px;
+    font-size: 15px;
+    padding: 14px 26px;
     border-radius: 100px;
     text-decoration: none;
     display: inline-flex;
     align-items: center;
-    gap: 10px;
+    gap: 8px;
     transition: transform 0.18s ease, box-shadow 0.18s ease;
-    box-shadow: 0 8px 24px -8px rgba(247, 144, 77, 0.5);
   }
-  .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 12px 28px -8px rgba(247, 144, 77, 0.65); }
-  .btn-primary svg { width: 18px; height: 18px; }
+  .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 8px 24px -8px rgba(247, 144, 77, 0.5); }
+  .btn-primary svg { width: 16px; height: 16px; }
 
-  .btn-secondary {
+  .btn-ghost {
+    border: 1px solid rgba(245, 240, 230, 0.3);
     font-size: 15px;
     font-weight: 600;
-    color: var(--cream);
+    padding: 13px 24px;
+    border-radius: 100px;
     text-decoration: none;
-    border-bottom: 1px solid rgba(245, 240, 230, 0.35);
-    padding-bottom: 2px;
+    transition: background 0.15s ease;
   }
+  .btn-ghost:hover { background: rgba(245, 240, 230, 0.08); }
 
-  /* ===== ODOMETER STAT STRIP (signature element) ===== */
-  .stat-strip {
-    margin-top: 68px;
-    border-top: 1px solid var(--line);
-    border-bottom: 1px solid var(--line);
-    padding: 28px 0;
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 20px;
-  }
-  .stat {
-    text-align: left;
-    border-left: 2px solid var(--orange-500);
-    padding-left: 16px;
-  }
-  .stat .num {
-    font-family: 'Fraunces', serif;
-    font-size: clamp(28px, 4vw, 40px);
-    font-weight: 600;
-    color: var(--orange-500);
-    line-height: 1;
-  }
-  .stat .label {
-    font-size: 13px;
-    color: rgba(245, 240, 230, 0.65);
-    margin-top: 6px;
-  }
-
-  /* ===== SECTION: STRECKE / CALCULATION ===== */
+  /* ===== SECTION: INFOS ===== */
   .section {
-    padding: 88px 0;
+    padding: 80px 0;
   }
   .section-cream {
     background: var(--cream);
     color: var(--ink);
   }
-  .section-cream .stat .label { color: rgba(10,31,24,0.6); }
 
-  .section-head {
-    max-width: 560px;
-    margin-bottom: 52px;
-  }
-  .section-head .eyebrow { color: var(--teal-800); }
-  .section-cream .eyebrow { color: var(--teal-900); }
-  .section-cream .eyebrow::before { background: var(--teal-900); }
-
-  .section h2 {
-    font-size: clamp(30px, 4.5vw, 46px);
-    line-height: 1.05;
-  }
-
-  /* route calculator visual */
-  .route-card {
-    background: rgba(245, 240, 230, 0.06);
-    border: 1px solid var(--line);
-    border-radius: 20px;
-    padding: 40px;
+  .grid-2 {
     display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 40px;
+    grid-template-columns: 1.1fr 0.9fr;
+    gap: 48px;
     align-items: center;
   }
-  .section-cream .route-card {
-    background: white;
-    border-color: rgba(10,31,24,0.08);
-    box-shadow: 0 20px 50px -20px rgba(10,31,24,0.18);
+
+  .prose { font-size: 16.5px; color: rgba(10,31,24,0.78); }
+  .prose p { margin-bottom: 16px; }
+  .prose h2 { color: var(--teal-900); margin: 32px 0 14px; font-size: clamp(24px, 3.2vw, 32px); }
+  .prose ul { margin: 12px 0 18px 20px; }
+  .prose li { margin: 6px 0; }
+
+  .photo-card {
+    border-radius: 20px;
+    overflow: hidden;
+    box-shadow: 0 20px 50px -20px rgba(10,31,24,0.25);
+  }
+  .photo-card img {
+    display: block;
+    width: 100%;
+    height: auto;
+    object-fit: cover;
   }
 
-  .route-visual {
-    position: relative;
-    height: 120px;
+  /* ===== STAT STRIP ===== */
+  .stat-strip {
+    border-top: 1px solid rgba(10,31,24,0.1);
+    border-bottom: 1px solid rgba(10,31,24,0.1);
+    padding: 24px 0;
+    margin-top: 32px;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
   }
-  .route-track {
-    position: absolute;
-    top: 50%;
-    left: 0;
-    right: 0;
-    height: 2px;
-    background: repeating-linear-gradient(90deg, currentColor 0, currentColor 8px, transparent 8px, transparent 16px);
-    color: rgba(10,31,24,0.25);
+  .stat {
+    border-left: 2px solid var(--orange-500);
+    padding-left: 14px;
   }
-  .route-dot {
-    position: absolute;
-    top: 50%;
-    width: 14px;
-    height: 14px;
-    border-radius: 50%;
-    background: var(--orange-500);
-    transform: translate(-50%, -50%);
-    box-shadow: 0 0 0 6px rgba(247,144,77,0.15);
-  }
-  .route-dot.start { left: 6%; background: var(--teal-900); box-shadow: 0 0 0 6px rgba(15,110,86,0.15); }
-  .route-dot.end { left: 94%; }
-  .route-label {
-    position: absolute;
-    top: calc(50% + 18px);
-    font-size: 12px;
-    font-weight: 700;
-    color: rgba(10,31,24,0.55);
-  }
-  .route-label.start { left: 6%; transform: translateX(-50%); }
-  .route-label.end { left: 94%; transform: translateX(-50%); }
-
-  .calc-figures dt {
-    font-size: 13px;
-    text-transform: uppercase;
-    letter-spacing: 0.05em;
-    color: rgba(10,31,24,0.5);
-    margin-top: 18px;
-  }
-  .calc-figures dt:first-child { margin-top: 0; }
-  .calc-figures dd {
+  .stat .num {
     font-family: 'Fraunces', serif;
-    font-size: 28px;
+    font-size: 26px;
     font-weight: 600;
     color: var(--teal-900);
+    line-height: 1.1;
   }
-  .calc-figures dd.result { color: var(--orange-500); font-size: 36px; }
+  .stat .label {
+    font-size: 12px;
+    color: rgba(10,31,24,0.55);
+    margin-top: 4px;
+  }
 
   /* ===== FEATURES ===== */
   .feature-grid {
@@ -311,49 +275,46 @@
     font-weight: 700;
     margin-bottom: 14px;
   }
-  .feature h3 {
-    font-size: 19px;
-    margin-bottom: 8px;
-  }
-  .feature p {
-    font-size: 14.5px;
-    color: rgba(245,240,230,0.72);
-  }
+  .feature h3 { font-size: 19px; margin-bottom: 8px; }
+  .feature p { font-size: 14.5px; color: rgba(245,240,230,0.72); }
 
   /* ===== REGIONS ===== */
   .region-list {
     display: flex;
     flex-wrap: wrap;
-    gap: 12px;
-    margin-top: 8px;
+    gap: 10px;
+    margin-top: 16px;
   }
   .region-chip {
     border: 1px solid rgba(10,31,24,0.15);
-    padding: 10px 18px;
+    padding: 8px 16px;
     border-radius: 100px;
-    font-size: 14px;
+    font-size: 13.5px;
     font-weight: 600;
     color: var(--teal-900);
     background: white;
+    text-decoration: none;
+    transition: border-color 0.15s ease, transform 0.15s ease;
   }
+  .region-chip:hover { border-color: var(--orange-500); transform: translateY(-1px); }
 
   /* ===== CTA FOOTER ===== */
   .final-cta {
     background: var(--teal-950);
-    padding: 100px 0 60px;
+    padding: 88px 0 50px;
     text-align: center;
   }
   .final-cta h2 {
-    font-size: clamp(32px, 6vw, 58px);
+    font-size: clamp(32px, 5.5vw, 54px);
     max-width: 640px;
     margin: 0 auto;
   }
   .final-cta .hero-sub { margin-left: auto; margin-right: auto; text-align: center; }
-  .final-cta .hero-actions { justify-content: center; margin-bottom: 70px; }
+  .final-cta .hero-actions { justify-content: center; margin-bottom: 60px; }
 
   footer {
     border-top: 1px solid var(--line);
-    padding: 28px 0;
+    padding: 24px 0 0;
     display: flex;
     justify-content: space-between;
     align-items: center;
@@ -364,69 +325,93 @@
   }
   footer a { text-decoration: none; color: rgba(245,240,230,0.7); }
   footer a:hover { color: var(--orange-400); }
-  .footer-links { display: flex; gap: 22px; }
+  .footer-links { display: flex; gap: 20px; flex-wrap: wrap; }
 
-  @media (max-width: 760px) {
-    .stat-strip { grid-template-columns: 1fr; gap: 22px; }
-    .route-card { grid-template-columns: 1fr; padding: 28px; }
+  @media (max-width: 820px) {
+    .grid-2 { grid-template-columns: 1fr; }
+    .stat-strip { grid-template-columns: 1fr; }
     .feature-grid { grid-template-columns: 1fr; }
     footer { flex-direction: column; align-items: flex-start; }
   }
-
-  @media (prefers-reduced-motion: reduce) {
-    html { scroll-behavior: auto; }
-  }
-
-  .crumbs { font-size: 13px; color: rgba(245,240,230,0.6); margin-bottom: 26px; }
-  .crumbs a { text-decoration: none; color: var(--orange-400); }
-  .prose { max-width: 680px; font-size: 17px; color: rgba(10,31,24,0.78); }
-  .prose p + p { margin-top: 14px; }
-  .prose h2 { color: var(--ink); margin: 34px 0 14px; font-size: clamp(24px,3.4vw,32px); }
-  .prose ul { margin: 10px 0 0 20px; }
-  .prose li { margin: 6px 0; }
-  a.region-chip { text-decoration: none; }
-  a.region-chip:hover { border-color: var(--orange-500); }
-  .section:not(.section-cream) .section-head .eyebrow { color: var(--orange-400); }
-  .note { margin-top: 26px; font-size: 14px; color: rgba(10,31,24,0.55); }
 </style>
 </head>
 <body>
+
 <nav>
   <div class="wrap">
     <a href="https://johannesfuchssteiner-ctrl.github.io/fahrmit-landing/" class="logo">FahrMit</a>
-    <a class="nav-cta" href="#laden">App laden</a>
+    <div class="nav-links">
+      <a href="https://johannesfuchssteiner-ctrl.github.io/fahrmit-landing/strecken/">Strecken</a>
+      <a class="nav-cta" href="#laden">App laden</a>
+    </div>
   </div>
 </nav>
 
 <header class="hero" id="top">
+  <img class="hero-bg" src="../../images/Gemini_Generated_Image_3c334312fb99fef0.jpeg" alt="Straße durch das Mostviertel entlang der Donau nahe Ybbs und Amstetten">
+  <div class="hero-overlay"></div>
   <div class="wrap">
-    <div class="crumbs"><a href="https://johannesfuchssteiner-ctrl.github.io/fahrmit-landing/">FahrMit</a> › <a href="https://johannesfuchssteiner-ctrl.github.io/fahrmit-landing/strecken/">Strecken</a> › Ybbs an der Donau – Amstetten</div>
+    <div class="crumbs">
+      <a href="https://johannesfuchssteiner-ctrl.github.io/fahrmit-landing/">FahrMit</a> › 
+      <a href="https://johannesfuchssteiner-ctrl.github.io/fahrmit-landing/strecken/">Strecken</a> › 
+      Ybbs an der Donau – Amstetten
+    </div>
     <div class="eyebrow">Mitfahrgelegenheit im Mostviertel</div>
     <h1>Ybbs an der Donau <em>–</em> Amstetten</h1>
-    <p class="hero-sub">Von Ybbs an der Donau nach Amstetten – kurze Pendelstrecke, die sich gemeinsam einfacher fährt.</p>
+    <p class="hero-sub">Täglicher Arbeitsweg, Ausbildung oder Besorgungen: Verbinde dich mit Pendlern auf der B1 und A1 – Kosten teilen, gemeinsam fahren.</p>
     <div class="hero-actions">
-      <a class="btn-primary" href="https://play.google.com/store/apps/details?id=com.johannesfuchssteiner.fahrmit" target="_blank" rel="noopener">Kostenlos bei Google Play <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
-      <a class="btn-primary" href="https://apps.apple.com/at/app/id6832010509" target="_blank" rel="noopener">Kostenlos im App Store <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      <a class="btn-primary" href="https://play.google.com/store/apps/details?id=com.johannesfuchssteiner.fahrmit" target="_blank" rel="noopener">
+        Kostenlos bei Google Play
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+      </a>
+      <a class="btn-ghost" href="https://apps.apple.com/at/app/id6832010509" target="_blank" rel="noopener">
+        Kostenlos im App Store
+      </a>
     </div>
   </div>
 </header>
 
 <section class="section section-cream">
   <div class="wrap">
-    <div class="prose">
-      <p>Auf kurzen, täglichen Wegen summieren sich die Kosten schnell.</p>
-      <p>Eine Fahrgemeinschaft mit Nachbarn halbiert sie – und bringt Abwechslung in den Arbeitsweg.</p>
-      <h2>Typische Fahrten</h2>
-      <ul>
-        <li>Tägliches Pendeln</li>
-        <li>Schule und Lehre</li>
-        <li>Einkauf und Termine</li>
-      </ul>
-      <h2>In beide Richtungen</h2>
-      <p>Diese Seite gilt auch für die Rückfahrt von Amstetten nach Ybbs an der Donau. In der App siehst du alle Fahrten auf der Karte – auch solche, die nur ein Stück deiner Strecke abdecken. Gibt es keinen direkten Fahrer, sucht FahrMit auch Verbindungen mit Umstieg (Staffelfahrten).</p>
-      <h2>Fair: Kosten teilen statt verdienen</h2>
-      <p>Bei FahrMit teilen sich Fahrer und Mitfahrer die Kosten für Sprit und Vignette. Niemand verdient an der Fahrt – es geht ums gemeinsame Sparen und um weniger Autos auf der Straße.</p>
-      <p class="note">Wie viele Fahrten es gerade auf dieser Strecke gibt, siehst du live in der App. FahrMit wächst mit jeder Person, die mitmacht – trag deine Strecke ein, auch wenn noch niemand fährt.</p>
+    <div class="grid-2">
+      <div class="prose">
+        <p>Auf kurzen, täglichen Pendelstrecken im Mostviertel summieren sich die Fahrkosten im Jahr schnell auf vierstellige Beträge.</p>
+        <p>Eine Fahrgemeinschaft mit Kollegen oder Nachbarn halbiert diese Kosten unkompliziert – und bringt Abwechslung und gute Gespräche in den Arbeitsweg.</p>
+        
+        <h2>Typische Fahrten auf dieser Strecke</h2>
+        <ul>
+          <li><strong>Berufspendler:</strong> Täglicher Weg zu Arbeitsplätzen in Amstetten oder Ybbs</li>
+          <li><strong>Schule &amp; Ausbildung:</strong> Schüler, Lehrlinge und Pendler am Morgen</li>
+          <li><strong>Spontane Fahrten:</strong> Einkauf, Erledigungen und Freizeitwege</li>
+        </ul>
+
+        <h2>In beide Richtungen flexibel</h2>
+        <p>Die FahrMit-App findet Fahrten von Ybbs nach Amstetten sowie retour. Dank intelligenter Teilstrecken-Suche siehst du auch Fahrer, die dich unterwegs ein Stück mitnehmen können – und bei Bedarf sogar Staffelfahrten mit Umstieg.</p>
+
+        <div class="stat-strip">
+          <div class="stat">
+            <div class="num">ca. 22 km</div>
+            <div class="label">Fahrtstrecke (B1 / A1)</div>
+          </div>
+          <div class="stat">
+            <div class="num">ca. 20 Min.</div>
+            <div class="label">Typische Fahrzeit</div>
+          </div>
+          <div class="stat">
+            <div class="num">0 €</div>
+            <div class="label">Kosten für die App</div>
+          </div>
+        </div>
+      </div>
+
+      <div>
+        <div class="photo-card">
+          <img src="../../images/Gemini_Generated_Image_3c334312fb99fef0.jpeg" alt="Fröhliche Fahrgemeinschaft auf dem Weg zwischen Ybbs und Amstetten">
+        </div>
+        <p style="margin-top: 14px; font-size: 14px; color: rgba(10,31,24,0.6); text-align: center; font-style: italic;">
+          "Einfach einsteigen, plaudern und die Tankkosten fair aufteilen."
+        </p>
+      </div>
     </div>
   </div>
 </section>
@@ -438,9 +423,21 @@
       <h2>Drei Schritte bis zur ersten Mitfahrt.</h2>
     </div>
     <div class="feature-grid">
-      <div class="feature"><div class="fnum">01</div><h3>Strecke eintragen</h3><p>Ybbs an der Donau → Amstetten, Tag und Zeitfenster – als Fahrer oder als Mitfahrer.</p></div>
-      <div class="feature"><div class="fnum">02</div><h3>Passende Fahrt finden</h3><p>Die Karte zeigt Fahrten in deiner Nähe. Mit einem Tipp fragst du mit.</p></div>
-      <div class="feature"><div class="fnum">03</div><h3>Verabreden</h3><p>Treffpunkt und Uhrzeit im Chat abstimmen – Kosten fair teilen.</p></div>
+      <div class="feature">
+        <div class="fnum">01</div>
+        <h3>Strecke eintragen</h3>
+        <p>Ybbs an der Donau → Amstetten, Tag und Zeitfenster – als Fahrer oder als Mitfahrer.</p>
+      </div>
+      <div class="feature">
+        <div class="fnum">02</div>
+        <h3>Fahrt finden</h3>
+        <p>Die Karte zeigt Fahrten in deiner Nähe. Mit einem Tipp fragst du an.</p>
+      </div>
+      <div class="feature">
+        <div class="fnum">03</div>
+        <h3>Verabreden</h3>
+        <p>Treffpunkt und Uhrzeit im Chat abstimmen – Kosten fair teilen.</p>
+      </div>
     </div>
   </div>
 </section>
@@ -449,7 +446,7 @@
   <div class="wrap">
     <div class="section-head">
       <div class="eyebrow">Weitere Strecken</div>
-      <h2>Auch beliebt im Mostviertel.</h2>
+      <h2>Beliebte Routen im Mostviertel</h2>
     </div>
     <div class="region-list">
       <a class="region-chip" href="https://johannesfuchssteiner-ctrl.github.io/fahrmit-landing/strecken/purgstall-scheibbs/">Purgstall – Scheibbs</a>
@@ -482,6 +479,8 @@
         <a href="https://johannesfuchssteiner-ctrl.github.io/fahrmit-landing/strecken/">Strecken</a>
         <a href="https://www.instagram.com/fahrmit.austria/" target="_blank" rel="noopener">Instagram</a>
         <a href="mailto:fahrmit.app.austria@gmail.com">Kontakt</a>
+        <a href="https://sites.google.com/view/fahrmit-datenschutz/startseite" target="_blank" rel="noopener">Datenschutz</a>
+        <a href="https://sites.google.com/view/fahrmit-impressum/startseite" target="_blank" rel="noopener">Impressum</a>
       </div>
     </footer>
   </div>
